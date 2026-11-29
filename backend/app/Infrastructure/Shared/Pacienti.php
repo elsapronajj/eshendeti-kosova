@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Data\Shared;
+namespace App\Infrastructure\Shared;
 
-use App\Data\Autorizimet\Autorizimi;
-use App\Data\HistorikuKlinik\Dosja;
+use App\Infrastructure\Autorizimet\Autorizimi;
+use App\Infrastructure\HistorikuKlinik\Dosja;
 use Illuminate\Database\Eloquent\Model;
 
 class Pacienti extends Model

@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Data\Autorizimet;
+namespace App\Infrastructure\Autorizimet;
 
-use App\Data\HistorikuKlinik\Dosja;
-use App\Data\Shared\Mjeku;
+use App\Infrastructure\HistorikuKlinik\Dosja;
+use App\Infrastructure\Shared\Mjeku;
 use Illuminate\Database\Eloquent\Model;
 
 class Qasja extends Model 

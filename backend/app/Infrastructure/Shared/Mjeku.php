@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Data\Shared;
+namespace App\Infrastructure\Shared;
 
-use App\Data\Autorizimet\Qasja;
-use App\Data\HistorikuKlinik\Vizita;
+use App\Infrastructure\Autorizimet\Qasja;
+use App\Infrastructure\HistorikuKlinik\Vizita;
 use Illuminate\Database\Eloquent\Model;
 
 class Mjeku extends Model

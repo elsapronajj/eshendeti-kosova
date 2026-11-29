@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Data\Autorizimet;
+namespace App\Infrastructure\Autorizimet;
 
-use App\Data\Shared\Institucioni;
-use App\Data\Shared\Pacienti;
+use App\Infrastructure\Shared\Institucioni;
+use App\Infrastructure\Shared\Pacienti;
 use Illuminate\Database\Eloquent\Model;
 
 class Autorizimi extends Model

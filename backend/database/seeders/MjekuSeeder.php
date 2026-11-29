@@ -1,8 +1,8 @@
 <?php
 namespace Database\Seeders;
 
-use App\Data\Shared\Institucioni;
-use App\Data\Shared\Mjeku;
+use App\Infrastructure\Shared\Institucioni;
+use App\Infrastructure\Shared\Mjeku;
 use Illuminate\Database\Seeder;
 
 class MjekuSeeder extends Seeder

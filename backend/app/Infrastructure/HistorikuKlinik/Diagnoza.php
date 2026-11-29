@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Data\HistorikuKlinik;
+namespace App\Infrastructure\HistorikuKlinik;
 
 use Illuminate\Database\Eloquent\Model;
 

@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Data\Shared;
+namespace App\Infrastructure\Shared;
 
-use App\Data\Autorizimet\Autorizimi;
-use App\Data\HistorikuKlinik\Vizita;
+use App\Infrastructure\Autorizimet\Autorizimi;
+use App\Infrastructure\HistorikuKlinik\Vizita;
 use Illuminate\Database\Eloquent\Model;
 
 class Institucioni extends Model

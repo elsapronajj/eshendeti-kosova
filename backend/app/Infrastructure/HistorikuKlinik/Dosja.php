@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Data\HistorikuKlinik;
+namespace App\Infrastructure\HistorikuKlinik;
 
-use App\Data\Autorizimet\Qasja;
-use App\Data\Shared\Pacienti;
+use App\Infrastructure\Autorizimet\Qasja;
+use App\Infrastructure\Shared\Pacienti;
 use Illuminate\Database\Eloquent\Model;
 
 class Dosja extends Model

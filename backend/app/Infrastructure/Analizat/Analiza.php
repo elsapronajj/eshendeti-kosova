@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Data\Analizat;
+namespace App\Infrastructure\Analizat;
 
-use App\Data\HistorikuKlinik\Vizita;
+use App\Infrastructure\HistorikuKlinik\Vizita;
 use Illuminate\Database\Eloquent\Model;
 
 class Analiza extends Model

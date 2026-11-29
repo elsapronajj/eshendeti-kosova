@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Data\HistorikuKlinik;
+namespace App\Infrastructure\HistorikuKlinik;
 
-use App\Data\Analizat\Analiza;
-use App\Data\Shared\Institucioni;
-use App\Data\Shared\Mjeku;
+use App\Infrastructure\Analizat\Analiza;
+use App\Infrastructure\Shared\Institucioni;
+use App\Infrastructure\Shared\Mjeku;
 use Illuminate\Database\Eloquent\Model;
 
 class Vizita extends Model
