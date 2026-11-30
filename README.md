@@ -26,10 +26,10 @@ Institucionet shëndetësore në Kosovë nuk kanë një sistem të përbashkët 
 
 | Anëtari | Moduli | Paketat / klasat |
 |---|---|---|
-| Elsa Pronaj | Historiku klinik | `backend/app/Presentation/HistorikuKlinik`, `backend/app/Business/HistorikuKlinik`, `backend/app/Data/HistorikuKlinik`, `frontend/src/modules/historiku-klinik` |
-| Olta Mucolli | Analizat laboratorike | `backend/app/Presentation/Analizat`, `backend/app/Business/Analizat`, `backend/app/Data/Analizat`, `frontend/src/modules/analizat` |
-| Julindë Rexhepi | Autorizimet dhe qasja | `backend/app/Presentation/Autorizimet`, `backend/app/Business/Autorizimet`, `backend/app/Data/Autorizimet`, `frontend/src/modules/autorizimet` |
-| I gjithë grupi | Puna e përbashkët | Modeli konceptual, skeleti i arkitekturës, autentifikimi, `backend/app/Data/Shared`, seeder-at, `frontend/src/components` |
+| Elsa Pronaj | Historiku klinik | `frontend/src/modules/historiku-klinik`, `backend/app/Application/HistorikuKlinik`, `backend/app/Domain/HistorikuKlinik`, `backend/app/Infrastructure/HistorikuKlinik` |
+| Olta Mucolli | Analizat laboratorike | `frontend/src/modules/analizat`, `backend/app/Application/Analizat`, `backend/app/Domain/Analizat`, `backend/app/Infrastructure/Analizat` |
+| Julindë Rexhepi | Autorizimet dhe qasja | `frontend/src/modules/autorizimet`, `backend/app/Application/Autorizimet`,  |
+| I gjithë grupi | Puna e përbashkët | Modeli konceptual, skeleti i arkitekturës, autentifikimi, `backend/app/Infrastructure/Shared`, seeder-at, `frontend/src/components`, `frontend/src/pages` |
 
 > Tabela përditësohet me klasat konkrete pas përfundimit të dokumentit të dizajnit të detajuar (DDD).
 
@@ -93,29 +93,37 @@ Institucionet shëndetësore në Kosovë nuk kanë një sistem të përbashkët 
 
 ### Stili arkitekturor
 
-Sistemi përdor **stilin shtresor (layered)**. Çdo shtresë thërret vetëm shtresën poshtë saj:
+Sistemi përdor **stilin shtresor (layered)** me katër shtresa. Çdo shtresë thërret vetëm shtresën poshtë saj:
 
 ```text
-Presentation (Prezantimi)          -> faqet React dhe kontrollerët e API-së          (app/Presentation)
+1. Presentation Layer     -> ndërfaqja e përdoruesit: faqet React (frontend/src)
+   ↓  HTTP/JSON
+2. Application Layer      -> kontrollerët e API-së: marrin kërkesën, thërrasin shërbimin, kthejnë JSON (backennd/app/Applicationn)
    ↓
-Business (Logjika e biznesit)      -> shërbimet e moduleve dhe rregullat e biznesit  (app/Business)
+3. Domain Layer           -> logjika e biznesit: shërbimet (Facade), rregullat, Strategy, Observer (backend/app/domain)
    ↓
-Data (Qasja në të dhëna)           -> modelet Eloquent                               (app/Data)
+4. Data Acces Layer       -> modelet Eloquent dhe repository-t (backend/app/Infrastructure)
+   ↓  Eloquent ORM
+MYSQL
 ```
 
-Çdo modul kalon nëpër të tria shtresat. Çdo anëtar shkruan klasat e modulit të vet në secilën shtresë.
+Çdo modul kalon nëpër të katër shtresat. Çdo anëtar shkruan klasat e modulit të vet në secilën shtresë.
+
+![Diagrami i arkitekturës](diagramet/DiagramiArkitektures.png)
+
 
 ### Bashkëpunimi ndërmjet moduleve
 
-Modulet nuk janë aplikacione të ndara. Ato komunikojnë përmes shërbimeve të shtresës së logjikës së biznesit:
+Modulet nuk janë aplikacione të ndara. Ato komunikojnë vetëm në shtresën Domain, përmes shërbimit «Facade» të modulit tjetër:
 
 | Moduli | Ofron | Kërkon |
 |---|---|---|
-| Autorizimet dhe qasja | `kaQasje(mjeku, pacienti)`, `regjistroQasjen(...)`, `qasjeEmergjente(...)` | – |
-| Historiku klinik | `merrHistorikun(pacienti)`, `merrVizitën(id)` | `Autorizimet.kaQasje()`, `Autorizimet.regjistroQasjen()`, `Analizat.merrAnalizatEVizitës()` |
-| Analizat laboratorike | `merrAnalizatEVizitës(vizita)`, `regjistroRezultatin(...)` | `HistorikuKlinik.merrVizitën()`, `Autorizimet.kaQasje()` |
+| Autorizimet dhe qasja | `kaQasje(mjeku, pacienti, emergjence)`, `regjistroQasjen(...)`, `jepAutorizim(...)`, `revokoAutorizim(...)` | – (moduli bazë) |
+| Historiku klinik | `hapDosjen(...)`, `merrVizitën(id)` | `Autorizimet.kaQasje()`, `Autorizimet.regjistroQasjen()` |
+| Analizat laboratorike | `regjistroRezultatin(...)`, `merrAnalizat(...)` | `HistorikuKlinik.merrVizitën()`, `Autorizimet.kaQasje()` |
 
-Shembull: kur mjeku hap dosjen, `HistorikuKlinik` pyet `Autorizimet` nëse ka qasje, regjistron qasjen dhe merr analizat nga `Analizat` për t'i shfaqur në historik.
+
+Shembull: kur mjeku hap dosjen, `HistorikuKlinikService` pyet `AutorizimetService` nëse mjeku ka qasje dhe e regjistron qasjen. Analizat e një vizite i merr kontrolleri nga `AnalizatService`, kështu që Historiku nuk varet nga Analizat.
 
 ### Design patterns
 
@@ -139,26 +147,25 @@ Backend:
 
 ```text
 backend/app/
-├── Presentation/                 -> kontrollerët e API-së, sipas modulit
+├── Application/                  -> 2. kontrollerët e API-së, sipas modulit
 │   ├── HistorikuKlinik/
 │   ├── Analizat/
 │   └── Autorizimet/
-├── Business/                     -> shërbimet (Facade) dhe rregullat e biznesit
+├── Domain/                       -> 3. shërbimet (Facade), rregullat, Strategy, Observer
 │   ├── HistorikuKlinik/
 │   ├── Analizat/
 │   └── Autorizimet/
-├── Data/                         -> modelet Eloquent
+├── Infrastructure/               -> 4. modelet Eloquent dhe repository-t
 │   ├── Shared/                   -> Pacienti, Institucioni, Mjeku
 │   ├── HistorikuKlinik/          -> Dosja, Alergjia, Vizita, Diagnoza, Terapia
 │   ├── Analizat/                 -> Analiza
 │   └── Autorizimet/              -> Autorizimi, Qasja
 └── Models/User.php               -> përdoruesi për autentifikim
 backend/routes/api.php            -> rrugët e API-së
-backend/database/migrations       -> skema e bazës së të dhënave
+backend/database/migrations       -> skema e bazës (pjesë e shtresës Data Access)
 backend/database/seeders          -> të dhëna testimi (InstitucioniSeeder, MjekuSeeder)
 ```
-Rregulli i varësive: `Presentation` thërret vetëm `Business`, dhe `Business` thërret vetëm `Data`. Klasat e modelit konceptual(`Pacienti`, `Dosja`, `Vizita` ...) përdoren vetëm në `Business` dhe `Data`; shtresa `Presentation` merr nga `Business` vetëm të dhëna të përgaditura (DTO).
-
+Rregulli i varësive: React-i (Presentation) komunikon vetëm me `Application` përmes API-së (HTTP / JSON); `Application` thërret vetëm `Domain`; `Domain` thërret vetëm `Infrastructure`. Klasat e modelit konceptual (`Pacienti`, `Dosja`, `Vizita`...) jetojnë në `Infrastructure` dhe përdoren nga `Domain`; Presentation merr vetëm të dhëna në formatin JSON.
 
 Frontend:
 
@@ -314,10 +321,9 @@ POST /api/institucionet
 
 | Kërkesa | Dokumenti | Skedari | Statusi |
 |---|---|---|---|
-| 1 | Modeli konceptual | `diagramet/ModeliKonceptual-eShendeti.drawio.png` | Diagrami gati; përshkrimi me tekst në punë |
-| 2 | Dokumenti i arkitekturës (SAD) | `diagramet/Dokumenti i arkitekturës së softuerit (SAD).docx` | Gati |
+| 1 | Modeli konceptual | `diagramet/ModeliKonceptual-eShendeti.drawio.png` | Gati |
+| 2 | Dokumenti i arkitekturës (SAD) | `diagramet/Dokumenti i arkitekturës së softuerit (SAD).docx` | Në punë |
 | 3 | Dokumenti i dizajnit të detajuar (DDD) | – | Në vijim |
-| – | Diagramet e sekuencës | te SAD-i | Gati |
 
 ## Instalimi dhe ekzekutimi
 
