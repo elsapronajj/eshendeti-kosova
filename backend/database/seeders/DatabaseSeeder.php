@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(InstitucioniSeeder::class);
         $this->call(MjekuSeeder::class);
+        $this->call(PacientiSeeder::class);
         // User::factory(10)->create();
 
         User::factory()->create([
