@@ -2,6 +2,7 @@
 
 use App\Application\HistorikuKlinik\HistorikuKlinikController;
 use App\Application\Analizat\AnalizatController;
+use App\Application\Autorizimet\AutorizimetController;
 use Illuminate\Support\Facades\Route;
 
 // Moduli: Historiku klinik
@@ -16,3 +17,9 @@ Route::post('/dosjet/{dosjeId}/alergjite', [HistorikuKlinikController::class, 's
 Route::post('/vizitat/{vizitaId}/analizat', [AnalizatController::class, 'regjistroRezultatin']);
 Route::get('/vizitat/{vizitaId}/analizat', [AnalizatController::class, 'analizatEVizites']);
 Route::get('/analizat/jashte-kufijve', [AnalizatController::class, 'jashteKufijve']);
+
+// Moduli: Autorizimet dhe qasja
+Route::get('/qasja/kontrollo', [AutorizimetController::class, 'kontrolloQasjen']);
+Route::post('/autorizimet', [AutorizimetController::class, 'jepAutorizim']);
+Route::delete('/autorizimet/{id}', [AutorizimetController::class, 'revokoAutorizim']);
+Route::get('/dosjet/{dosjeId}/qasjet', [AutorizimetController::class, 'regjistriIQasjeve']);
