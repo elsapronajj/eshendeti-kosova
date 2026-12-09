@@ -25,6 +25,11 @@ class HistorikuKlinikService
 
     }
 
+    public function kerkoPacientin(string $numriPersonal): ?array 
+    {
+        return $this->pacientet->gjejMeNumrinPersonal($numriPersonal)?->toArray();
+    }
+
     public function krijoDosjen(string $numriPersonal): array
     {
         $pacienti=$this->pacientet->gjejMeNumrinPersonal($numriPersonal);
