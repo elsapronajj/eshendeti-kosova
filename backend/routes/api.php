@@ -1,6 +1,7 @@
 <?php
 
 use App\Application\HistorikuKlinik\HistorikuKlinikController;
+use App\Application\Analizat\AnalizatController;
 use Illuminate\Support\Facades\Route;
 
 // Moduli: Historiku klinik
@@ -10,3 +11,8 @@ Route::post('/dosjet/{dosjeId}/vizitat', [HistorikuKlinikController::class, 'sht
 Route::post('/vizitat/{vizitaId}/diagnozat', [HistorikuKlinikController::class, 'shtoDiagnozen']);
 Route::post('/vizitat/{vizitaId}/terapite', [HistorikuKlinikController::class, 'shtoTerapine']);
 Route::post('/dosjet/{dosjeId}/alergjite', [HistorikuKlinikController::class, 'shtoAlergjine']);
+
+// Moduli: Analizat Laboratorike
+Route::post('/vizitat/{vizitaId}/analizat', [AnalizatController::class, 'regjistroRezultatin']);
+Route::get('/vizitat/{vizitaId}/analizat', [AnalizatController::class, 'analizatEVizites']);
+Route::get('/analizat/jashte-kufijve', [AnalizatController::class, 'jashteKufijve']);
