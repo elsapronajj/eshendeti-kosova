@@ -28,7 +28,7 @@ Institucionet shëndetësore në Kosovë nuk kanë një sistem të përbashkët 
 |---|---|---|
 | Elsa Pronaj | Historiku klinik | `frontend/src/modules/historiku-klinik`, `backend/app/Application/HistorikuKlinik`, `backend/app/Domain/HistorikuKlinik`, `backend/app/Infrastructure/HistorikuKlinik` |
 | Olta Mucolli | Analizat laboratorike | `frontend/src/modules/analizat`, `backend/app/Application/Analizat`, `backend/app/Domain/Analizat`, `backend/app/Infrastructure/Analizat` |
-| Julindë Rexhepi | Autorizimet dhe qasja | `frontend/src/modules/autorizimet`, `backend/app/Application/Autorizimet`,  |
+| Julindë Rexhepi | Autorizimet dhe qasja | `frontend/src/modules/autorizimet`, `backend/app/Application/Autorizimet`, `backend/app/Domain/Autorizimet`, `backend/app/Infrastructure/Autorizimet` |
 | I gjithë grupi | Puna e përbashkët | Modeli konceptual, skeleti i arkitekturës, autentifikimi, `backend/app/Infrastructure/Shared`, seeder-at, `frontend/src/components`, `frontend/src/pages` |
 
 > Tabela përditësohet me klasat konkrete pas përfundimit të dokumentit të dizajnit të detajuar (DDD).
