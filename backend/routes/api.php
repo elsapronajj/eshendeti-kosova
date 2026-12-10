@@ -3,6 +3,7 @@
 use App\Application\HistorikuKlinik\HistorikuKlinikController;
 use App\Application\Analizat\AnalizatController;
 use App\Application\Autorizimet\AutorizimetController;
+use App\Application\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
 
 // Moduli: Historiku klinik
@@ -23,3 +24,13 @@ Route::get('/qasja/kontrollo', [AutorizimetController::class, 'kontrolloQasjen']
 Route::post('/autorizimet', [AutorizimetController::class, 'jepAutorizim']);
 Route::delete('/autorizimet/{id}', [AutorizimetController::class, 'revokoAutorizim']);
 Route::get('/dosjet/{dosjeId}/qasjet', [AutorizimetController::class, 'regjistriIQasjeve']);
+
+// Autentifikimi (puna e perbashket)
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/refresh-token', [AuthController::class, 'refreshToken']);
+
+Route::middleware('auth:api')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/me', [AuthController::class, 'me']);
+});
