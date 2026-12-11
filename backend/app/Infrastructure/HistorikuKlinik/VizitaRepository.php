@@ -19,6 +19,19 @@ class VizitaRepository
         return $vizita->diagnozat()->create($teDhenat);
     }
 
+    public function gjejDiagnozen(int $id): ?Diagnoza
+    {
+        return Diagnoza::find($id);
+    }
+
+    public function ndryshoStatusinEDiagnozes(Diagnoza $diagnoza, string $statusi): Diagnoza
+    {
+        $diagnoza->statusi = $statusi;
+        $diagnoza->save();
+
+        return $diagnoza;
+    }
+
     public function shtoTerapi(Vizita $vizita, array $teDhenat): Terapia
     {
         return $vizita->terapite()->create($teDhenat);

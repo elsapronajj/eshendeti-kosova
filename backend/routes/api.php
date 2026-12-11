@@ -11,6 +11,7 @@ Route::get('/pacientet/{numriPersonal}', [HistorikuKlinikController::class, 'ker
 Route::get('/pacientet/{numriPersonal}/dosja', [HistorikuKlinikController::class, 'hapDosjen'])->where('numriPersonal', '[0-9]{10}');
 Route::post('/dosjet/{dosjeId}/vizitat', [HistorikuKlinikController::class, 'shtoViziten']);
 Route::post('/vizitat/{vizitaId}/diagnozat', [HistorikuKlinikController::class, 'shtoDiagnozen']);
+Route::patch('/diagnozat/{diagnozaId}/mbyll', [HistorikuKlinikController::class, 'mbyllDiagnozen']);
 Route::post('/vizitat/{vizitaId}/terapite', [HistorikuKlinikController::class, 'shtoTerapine']);
 Route::post('/dosjet/{dosjeId}/alergjite', [HistorikuKlinikController::class, 'shtoAlergjine']);
 

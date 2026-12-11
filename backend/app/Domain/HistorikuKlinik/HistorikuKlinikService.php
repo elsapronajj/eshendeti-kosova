@@ -115,6 +115,21 @@ class HistorikuKlinikService
         ])->toArray();
     }
 
+    public function mbyllDiagnozen(int $diagnozaId): array
+    {
+        $diagnoza = $this->vizitat->gjejDiagnozen($diagnozaId);
+
+        if($diagnoza === null){
+            throw new InvalidArgumentException('Diagnoza nuk u gjet.');
+        }
+
+        if($diagnoza->statusi === 'jo_aktive'){
+            throw new InvalidArgumentException('Diagnoza është mbyllur më parë.');
+        }
+
+        return $this->vizitat->ndryshoStatusinEDiagnozes($diagnoza, 'jo_aktive')->toArray();
+    }
+
     public function shtoTerapi(int $vizitaId, string $medikamenti, string $dozimi, string $dataEFillimit, ?string $dataEPerfundimit = null): array
     {
         $vizita = $this->vizitaOseGabim($vizitaId);

@@ -80,6 +80,11 @@ class HistorikuKlinikController extends Controller
         return response()->json($diagnoza, 201);
     }
 
+    public function mbyllDiagnozen(int $diagnozaId): JsonResponse
+    {
+        return response()->json($this->sherbimi->mbyllDiagnozen($diagnozaId));
+    }
+
     public function shtoTerapine(Request $request, int $vizitaId): JsonResponse
     {
         $teDhenat = $request->validate([
