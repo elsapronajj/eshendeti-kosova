@@ -1,0 +1,385 @@
+{
+  "info": {
+    "_postman_id": "db41e46d-6652-4b40-8e5a-4a53890d4171",
+    "name": "eShendeti Kosova",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60848519",
+    "_collection_link": "https://go.postman.co/collection/60848519-db41e46d-6652-4b40-8e5a-4a53890d4171?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Historiku Klinik",
+      "item": [
+        {
+          "name": "Login mjeku",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"token\", pm.response.json().access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"email\": \"mjeku@eshendeti.test\", \"password\": \"Fjalekalimi123\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Kerko pacientin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pacientet/1234567890",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pacientet",
+                "1234567890"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Hap dosjen",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pacientet/1234567890/dosja?mjek_id=1&arsyeja=Kontroll&emergjence=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pacientet",
+                "1234567890",
+                "dosja"
+              ],
+              "query": [
+                {
+                  "key": "mjek_id",
+                  "value": "1"
+                },
+                {
+                  "key": "arsyeja",
+                  "value": "Kontroll"
+                },
+                {
+                  "key": "emergjence",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Shto vizite",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mjek_id\":1,\"institucion_id\":1,\"lloji\":\"kontroll\",\"arsyeja\":\"Temperature\",\"pershkrimi\":\"Kontroll i rregullt\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/dosjet/1/vizitat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dosjet",
+                "1",
+                "vizitat"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Shto diagnoze",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"diagnozaId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"kodi\":\"J06\",\"pershkrimi\":\"Infeksion\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vizitat/1/diagnozat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vizitat",
+                "1",
+                "diagnozat"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mbyll diagnozen",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/diagnozat/{{diagnozaId}}/mbyll",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "diagnozat",
+                "{{diagnozaId}}",
+                "mbyll"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Shto terapi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"medikamenti\":\"Paracetamol\",\"dozimi\":\"500mg 3 here ne dite\",\"data_e_fillimit\":\"2026-12-12\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vizitat/1/terapite",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vizitat",
+                "1",
+                "terapite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Shto alergji",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanca\":\"Penicilina\",\"ashpersia\":\"e_rende\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/dosjet/1/alergjite",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dosjet",
+                "1",
+                "alergjite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pa token 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pacientet/1234567890",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pacientet",
+                "1234567890"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "diagnozaId",
+      "value": ""
+    }
+  ]
+}
