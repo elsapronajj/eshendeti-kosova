@@ -25,10 +25,12 @@ Route::get('/analizat/jashte-kufijve', [AnalizatController::class, 'jashteKufijv
 });
 
 // Moduli: Autorizimet dhe qasja
-Route::get('/qasja/kontrollo', [AutorizimetController::class, 'kontrolloQasjen']);
-Route::post('/autorizimet', [AutorizimetController::class, 'jepAutorizim']);
-Route::delete('/autorizimet/{id}', [AutorizimetController::class, 'revokoAutorizim']);
-Route::get('/dosjet/{dosjeId}/qasjet', [AutorizimetController::class, 'regjistriIQasjeve']);
+Route::middleware('auth:api')->group(function () {
+    Route::get('/qasja/kontrollo', [AutorizimetController::class, 'kontrolloQasjen'])->middleware('roli:mjek');
+    Route::post('/autorizimet', [AutorizimetController::class, 'jepAutorizim'])->middleware('roli:pacient');
+    Route::delete('/autorizimet/{id}', [AutorizimetController::class, 'revokoAutorizim'])->middleware('roli:pacient');
+    Route::get('/dosjet/{dosjeId}/qasjet', [AutorizimetController::class, 'regjistriIQasjeve'])->middleware('roli:pacient,administrator');
+});
 
 // Autentifikimi (puna e perbashket)
 Route::post('/register', [AuthController::class, 'register']);
