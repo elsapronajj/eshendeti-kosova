@@ -17,10 +17,12 @@ Route::post('/vizitat/{vizitaId}/terapite', [HistorikuKlinikController::class, '
 Route::post('/dosjet/{dosjeId}/alergjite', [HistorikuKlinikController::class, 'shtoAlergjine']);
 });
 
-// Moduli: Analizat Laboratorike
+// Moduli: Analizat Laboratorike (vetem mjeku)
+Route::middleware(['auth:api', 'roli:mjek'])->group(function (){
 Route::post('/vizitat/{vizitaId}/analizat', [AnalizatController::class, 'regjistroRezultatin']);
-Route::get('/vizitat/{vizitaId}/analizat', [AnalizatController::class, 'analizatEVizites']);
+Route::get('/vizitat/{vizitaId}/analizat', [AnalizatController::class,'analizatEVizites']);
 Route::get('/analizat/jashte-kufijve', [AnalizatController::class, 'jashteKufijve']);
+});
 
 // Moduli: Autorizimet dhe qasja
 Route::get('/qasja/kontrollo', [AutorizimetController::class, 'kontrolloQasjen']);
