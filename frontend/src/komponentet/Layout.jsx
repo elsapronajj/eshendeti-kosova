@@ -1,33 +1,40 @@
-import {NavLink, Outlet} from 'react-router-dom';
-import {House} from 'lucide-react';
+import { NavLink, Outlet } from 'react-router-dom';
+import { House, LogOut } from 'lucide-react';
+import { useAuth } from '../konteksti/auth';
 
-function Lidhja({to, ikona: Ikona, children, end}){
-    return(
-        <NavLink to={to} end={end}>
-            <Ikona size={18} strokeWidth={1.75} aria-hidden="true" />
-            <span>{children}</span>
-        </NavLink>       
-    );
+function Lidhja({ to, ikona: Ikona, children, end }) {
+  return (
+    <NavLink to={to} end={end}>
+      <Ikona size={18} strokeWidth={1.75} aria-hidden="true" />
+      <span>{children}</span>
+    </NavLink>
+  );
 }
 
-export default function Layout (){
-    return(
-        <div className="kuadri">
-            <aside className="anesore">
-                <div className ="marka">
-                    <span className="marka-shenja" aria-hidden="true"/>
-                    <span className="marka-emri">eShëndeti</span>
-                    <span className="marka-vendi">Kosova</span>
-                </div>
-                <nav className ="menyja" aria-label="Menyja kryesore">
-                    <Lidhja to="/" ikona={House} end>
-                    Ballina
-                    </Lidhja>
-                </nav>
-            </aside>
-            <main className="permbajtja">
-                <Outlet />
-            </main>
+export default function Layout() {
+  const { dil } = useAuth();
+
+  return (
+    <div className="kuadri">
+      <aside className="anesore">
+        <div className="marka">
+          <span className="marka-shenja" aria-hidden="true" />
+          <span className="marka-emri">eShëndeti</span>
+          <span className="marka-vendi">Kosova</span>
         </div>
-    )
+        <nav className="menyja" aria-label="Menyja kryesore">
+          <Lidhja to="/" ikona={House} end>
+            Ballina
+          </Lidhja>
+        </nav>
+        <button type="button" className="butoni-dil" onClick={dil}>
+          <LogOut size={18} strokeWidth={1.75} aria-hidden="true" />
+          <span>Dil</span>
+        </button>
+      </aside>
+      <main className="permbajtja">
+        <Outlet />
+      </main>
+    </div>
+  );
 }
