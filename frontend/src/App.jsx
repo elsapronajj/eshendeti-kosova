@@ -5,6 +5,8 @@ import RrugaEMbrojtur from './komponentet/RrugaEMbrojtur';
 import Ballina from './faqet/Ballina';
 import Analizat from './faqet/Analizat';
 import AnalizatJashteKufijve from './faqet/AnalizatJashteKufijve';
+import Autorizimet from './faqet/Autorizimet';
+import RegjistriIQasjeve from './faqet/RegjistriIQasjeve';
 import Login from './faqet/Login';
 import NukUGjet from './faqet/NukUGjet';
 
@@ -20,6 +22,12 @@ export default function App() {
               <Route element={<RrugaEMbrojtur rolet={['mjek']} />}>
               <Route path="/analizat" element={<Analizat />} />
               <Route path="/analizat/jashte-kufijve" element={<AnalizatJashteKufijve />} />
+              </Route>
+                            <Route element={<RrugaEMbrojtur rolet={['pacient']} />}>
+                <Route path="/autorizimet" element={<Autorizimet />} />
+              </Route>
+              <Route element={<RrugaEMbrojtur rolet={['pacient', 'administrator']} />}>
+                <Route path="/qasjet" element={<RegjistriIQasjeve />} />
               </Route>
               <Route path="*" element={<NukUGjet />} />
             </Route>

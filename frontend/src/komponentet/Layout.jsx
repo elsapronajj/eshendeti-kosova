@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { FlaskConical, House, LogOut, TriangleAlert } from 'lucide-react';
+import { FlaskConical, History, House, KeyRound, LogOut, TriangleAlert } from 'lucide-react';
 import { useAuth } from '../konteksti/auth';
 
 function Lidhja({ to, ikona: Ikona, children, end }) {
@@ -35,6 +35,16 @@ export default function Layout() {
             Jashtë kufijve
           </Lidhja>
           </>
+          )}
+                    {perdoruesi.roli === 'pacient' && (
+            <Lidhja to="/autorizimet" ikona={KeyRound}>
+              Autorizimet
+            </Lidhja>
+          )}
+          {(perdoruesi.roli === 'pacient' || perdoruesi.roli === 'administrator') && (
+            <Lidhja to="/qasjet" ikona={History}>
+              Regjistri i qasjeve
+            </Lidhja>
           )}
         </nav>
         <button type="button" className="butoni-dil" onClick={dil}>
