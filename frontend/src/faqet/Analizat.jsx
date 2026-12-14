@@ -47,7 +47,7 @@ export default function Analizat(){
                 mjek_id: perdoruesi.mjek_id,
             });
             setMesazhi(
-                analiza.statusi === 'jashte_kufijve' ? 'Rezulati u regjistrua dhe është jashtë kufijve normal.' : 'Rezultati u regjistrua dhe është normal.'
+                analiza.statusi === 'jashte_kufijve' ? 'Rezultati u regjistrua dhe është jashtë kufijve normal.' : 'Rezultati u regjistrua dhe është normal.'
             );
             setFushat(fushatBosh);
             await ngarkoAnalizat(vizitaId);

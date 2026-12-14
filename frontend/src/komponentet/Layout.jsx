@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { House, LogOut } from 'lucide-react';
+import { FlaskConical, House, LogOut, TriangleAlert } from 'lucide-react';
 import { useAuth } from '../konteksti/auth';
 
 function Lidhja({ to, ikona: Ikona, children, end }) {
@@ -12,7 +12,7 @@ function Lidhja({ to, ikona: Ikona, children, end }) {
 }
 
 export default function Layout() {
-  const { dil } = useAuth();
+  const { perdoruesi, dil } = useAuth();
 
   return (
     <div className="kuadri">
@@ -26,6 +26,16 @@ export default function Layout() {
           <Lidhja to="/" ikona={House} end>
             Ballina
           </Lidhja>
+            {perdoruesi.roli === 'mjek' && (
+            <>
+          <Lidhja to="/analizat" ikona={FlaskConical} end>
+           Analizat
+          </Lidhja>
+          <Lidhja to="/analizat/jashte-kufijve" ikona={TriangleAlert}>
+            Jashtë kufijve
+          </Lidhja>
+          </>
+          )}
         </nav>
         <button type="button" className="butoni-dil" onClick={dil}>
           <LogOut size={18} strokeWidth={1.75} aria-hidden="true" />
