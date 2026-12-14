@@ -4,6 +4,7 @@ import Layout from './komponentet/Layout';
 import RrugaEMbrojtur from './komponentet/RrugaEMbrojtur';
 import Ballina from './faqet/Ballina';
 import Analizat from './faqet/Analizat';
+import Pacientet from './faqet/Pacientet';
 import AnalizatJashteKufijve from './faqet/AnalizatJashteKufijve';
 import Autorizimet from './faqet/Autorizimet';
 import RegjistriIQasjeve from './faqet/RegjistriIQasjeve';
@@ -20,6 +21,7 @@ export default function App() {
             <Route element={<Layout />}>
               <Route path="/" element={<Ballina />} />
               <Route element={<RrugaEMbrojtur rolet={['mjek']} />}>
+              <Route path="/pacientet" element={<Pacientet />} />
               <Route path="/analizat" element={<Analizat />} />
               <Route path="/analizat/jashte-kufijve" element={<AnalizatJashteKufijve />} />
               </Route>

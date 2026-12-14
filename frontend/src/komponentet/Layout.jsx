@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { FlaskConical, History, House, KeyRound, LogOut, TriangleAlert } from 'lucide-react';
+import { FlaskConical, History, House, KeyRound, LogOut, TriangleAlert, UserSearch } from 'lucide-react';
 import { useAuth } from '../konteksti/auth';
 
 function Lidhja({ to, ikona: Ikona, children, end }) {
@@ -28,6 +28,9 @@ export default function Layout() {
           </Lidhja>
             {perdoruesi.roli === 'mjek' && (
             <>
+            <Lidhja to="/pacientet" ikona={UserSearch}>
+               Pacientët
+          </Lidhja>
           <Lidhja to="/analizat" ikona={FlaskConical} end>
            Analizat
           </Lidhja>
