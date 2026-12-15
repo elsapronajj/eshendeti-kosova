@@ -27,13 +27,12 @@ class HistorikuKlinikController extends Controller
     public function hapDosjen(Request $request, string $numriPersonal): JsonResponse
     {
         $teDhenat = $request->validate([
-            'mjek_id' => 'required|integer|exists:mjeket,id',
             'arsyeja' => 'required|string',
             'emergjence' => 'boolean',
         ]);
 
         $dosja = $this->sherbimi->hapDosjen(
-            $teDhenat['mjek_id'],
+            auth('api')->user()->mjek_id,
             $numriPersonal,
             $teDhenat['arsyeja'],
             $request->boolean('emergjence'),
@@ -45,7 +44,6 @@ class HistorikuKlinikController extends Controller
     public function shtoViziten(Request $request, int $dosjeId): JsonResponse
     {
         $teDhenat = $request->validate([
-            'mjek_id' => 'required|integer|exists:mjeket,id',
             'institucion_id' => 'required|integer|exists:institucionet,id',
             'lloji' => 'required|in:urgjence,kontroll,shtrim',
             'arsyeja' => 'required|string',
@@ -54,7 +52,7 @@ class HistorikuKlinikController extends Controller
 
         $vizita = $this->sherbimi->shtoVizite(
             $dosjeId,
-            $teDhenat['mjek_id'],
+            auth('api')->user()->mjek_id,
             $teDhenat['institucion_id'],
             $teDhenat['lloji'],
             $teDhenat['arsyeja'],
