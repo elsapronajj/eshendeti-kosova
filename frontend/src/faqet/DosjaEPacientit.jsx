@@ -3,7 +3,7 @@ import { ArrowLeft, ChevronDown, Plus, Siren, TriangleAlert } from 'lucide-react
 import { useAuth } from '../konteksti/auth';
 import { dataShqip, mosha } from '../ndihmes/datat';
 import { patch } from '../api/ApiKlienti';
-import { FormulariIDiagnozes, FormulariITerapise, FormulariIVizites } from './FormularetEDosjes';
+import { FormulariIAlergjise, FormulariIDiagnozes, FormulariITerapise, FormulariIVizites } from './FormularetEDosjes';
 
 const llojetEVizitave = { urgjence: 'Urgjencë', kontroll: 'Kontroll', shtrim: 'Shtrim' };
 const ashpersite = { e_lehte: 'i lehtë', mesatare: 'mesatar', e_rende: 'i rëndë' };
@@ -150,6 +150,8 @@ export default function DosjaEPacientit(props) {
 
   const [vizitat, setVizitat] = useState(dosja.vizitat);
   const [shfaqVizitenERe, setShfaqVizitenERe] = useState(false);
+  const [alergjite, setAlergjite] = useState(dosja.alergjite);
+  const [shfaqAlergjineERe, setShfaqAlergjineERe] = useState(false);
 
   let vizitaEHapurNeFillim = null;
   if (vizitat.length > 0) {
@@ -175,6 +177,11 @@ export default function DosjaEPacientit(props) {
   let vizitaEFundit = 'Asnjë';
   if (vizitat.length > 0) {
     vizitaEFundit = dataShqip(vizitat[0].data);
+  }
+
+    function alergjiaUShtua(alergjia) {
+    setAlergjite(alergjite.concat([alergjia]));
+    setShfaqAlergjineERe(false);
   }
 
   function vizitaUShtua(vizita) {
@@ -230,7 +237,7 @@ export default function DosjaEPacientit(props) {
         </ul>
       </header>
 
-      {dosja.alergjite.map(function (alergjia) {
+      {alergjite.map(function (alergjia) {
         return (
           <p key={alergjia.id} className={'alergjia alergjia-' + alergjia.ashpersia}>
             <TriangleAlert size={18} />
@@ -241,6 +248,28 @@ export default function DosjaEPacientit(props) {
           </p>
         );
       })}
+
+      
+      {shfaqAlergjineERe ? (
+        <FormulariIAlergjise
+          dosjeId={dosja.id}
+          uRuajt={alergjiaUShtua}
+          anulo={function () {
+            setShfaqAlergjineERe(false);
+          }}
+        />
+      ) : (
+        <button
+          type="button"
+          className="butoni-vogel butoni-dyte"
+          onClick={function () {
+            setShfaqAlergjineERe(true);
+          }}
+        >
+          <Plus size={16} />
+          Shto alergji
+        </button>
+      )}
 
       <dl className="shiriti-numrave">
         <div>

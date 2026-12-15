@@ -226,3 +226,59 @@ export function FormulariITerapise(props) {
     </form>
   );
 }
+
+export function FormulariIAlergjise(props) {
+  const [substanca, setSubstanca] = useState('');
+  const [ashpersia, setAshpersia] = useState('mesatare');
+  const [gabimi, setGabimi] = useState('');
+
+  async function ruaj(e) {
+    e.preventDefault();
+    setGabimi('');
+
+    try {
+      const alergjia = await post('/dosjet/' + props.dosjeId + '/alergjite', {
+        substanca: substanca,
+        ashpersia: ashpersia,
+      });
+      props.uRuajt(alergjia);
+    } catch (gabim) {
+      setGabimi(mesazhiIGabimit(gabim));
+    }
+  }
+
+  return (
+    <form className="karta formulari forma-ne-dosje" onSubmit={ruaj}>
+      <label>
+        Substanca
+        <input
+          value={substanca}
+          onChange={function (e) {
+            setSubstanca(e.target.value);
+          }}
+          required
+        />
+      </label>
+      <label>
+        Ashpërsia e reaksionit
+        <select
+          value={ashpersia}
+          onChange={function (e) {
+            setAshpersia(e.target.value);
+          }}
+        >
+          <option value="e_lehte">E lehtë</option>
+          <option value="mesatare">Mesatare</option>
+          <option value="e_rende">E rëndë</option>
+        </select>
+      </label>
+      {gabimi !== '' ? <p className="gabim">{gabimi}</p> : null}
+      <div className="veprimet-rresht">
+        <button type="submit">Ruaj alergjinë</button>
+        <button type="button" className="butoni-dyte" onClick={props.anulo}>
+          Anulo
+        </button>
+      </div>
+    </form>
+  );
+}
