@@ -17,7 +17,6 @@ class AnalizatController extends Controller
     public function regjistroRezultatin(Request $request, int $vizitaId): JsonResponse
     {
         $teDhenat = $request->validate([
-            'mjek_id' => 'required|integer|exists:mjeket,id',
             'lloji' => 'required|string',
             'rezultati' => 'required|numeric',
             'njesia' => 'required|string',
@@ -27,7 +26,7 @@ class AnalizatController extends Controller
 
         $analiza = $this->sherbimi->regjistroRezultatin(
             $vizitaId,
-            $teDhenat['mjek_id'],
+            auth('api')->user()->mjek_id,
             $teDhenat['lloji'],
             (float) $teDhenat['rezultati'],
             $teDhenat['njesia'],
