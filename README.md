@@ -352,32 +352,21 @@ Ekzekuto migrimet dhe të dhënat demonstrative:
 
 ```bash
 php artisan migrate:fresh --seed
-php artisan serve --host=127.0.0.1 --port=8011
+php artisan serve
 ```
 
 ### Frontend
-
+ 
 ```bash
 cd frontend
 npm install
+npm run dev
 ```
-
-Konfiguro `frontend/.env`:
-
-```env
-VITE_API_BASE_URL=http://127.0.0.1:8011/api
-```
-
-Ekzekuto:
-
-```bash
-npm run dev -- --host 127.0.0.1 --port 5174
-```
-
+ 
 Hape në shfletues:
-
+ 
 ```text
-http://127.0.0.1:5174/
+http://localhost:5173/
 ```
 
 ### Variablat e rëndësishme të backend-it
@@ -387,7 +376,6 @@ JWT_SECRET=
 JWT_ACCESS_TTL_MINUTES=15
 JWT_REFRESH_TTL_DAYS=14
 JWT_REFRESH_COOKIE=eshendeti_refresh_token
-CORS_ALLOWED_ORIGINS=http://127.0.0.1:5174,http://localhost:5174
 ```
 
 > Skedari `.env` nuk ngarkohet kurrë në GitHub. Në repozitor ruhet vetëm `.env.example`.
