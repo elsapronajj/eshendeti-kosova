@@ -50,7 +50,14 @@ class AutorizimetController extends Controller
 
         return response()->json($autorizimi, 201);
     }
+public function autorizimetEMia(): JsonResponse
+{
+    $pacientId = auth('api')->user()->pacient_id;
 
+    return response()->json(
+        $this->sherbimi->autorizimetEPacientit($pacientId)
+    );
+}
     public function revokoAutorizim(int $id): JsonResponse
     {
         if (! $this->sherbimi->revokoAutorizim($id)) {
