@@ -1,7 +1,36 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarClock, KeyRound, Siren } from 'lucide-react';
 import { useAuth } from '../konteksti/auth';
+import { get } from '../api/ApiKlienti';
+import { TabelaEAnalizave } from './Analizat';
 
+function BallinaEMjekut() {
+  const [analizat, setAnalizat] = useState(null);
+  const [gabimi, setGabimi] = useState('');
+
+  useEffect(() => {
+    get('/analizat/jashte-kufijve')
+      .then((te) => setAnalizat(te.slice(0, 5)))
+      .catch(() => setGabimi('Analizat jashtë kufijve nuk u ngarkuan.'));
+  }, []);
+
+  return (
+    <div className="karta">
+      <div className="karta-koka">
+        <h2>Analizat e fundit jashtë kufijve</h2>
+        <Link to="/analizat">Regjistro rezultat të ri</Link>
+      </div>
+      {gabimi && (
+        <p className="gabim" role="alert">
+          {gabimi}
+        </p>
+      )}
+      {analizat && analizat.length === 0 && <p>Asnjë analizë nuk ka dalë jashtë kufijve.</p>}
+      {analizat && analizat.length > 0 && <TabelaEAnalizave analizat={analizat} />}
+    </div>
+  );
+}
 const rregullat = [
   {
     ikona: KeyRound,
@@ -70,6 +99,7 @@ export default function Ballina() {
       <p className="nentitulli">
         Historiku klinik, analizat laboratorike dhe autorizimet e qasjes në dosjen e pacientit.
       </p>
+      {perdoruesi.roli === 'mjek' && <BallinaEMjekut />}
       {perdoruesi.roli === 'pacient' && <BallinaEPacientit perdoruesi={perdoruesi} />}
       {perdoruesi.roli === 'administrator' && (
         <div className="karta">
