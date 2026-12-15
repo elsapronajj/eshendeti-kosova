@@ -70,8 +70,7 @@ class AutorizimetServiceTest extends TestCase
     {
         $this->mjekuMeLicence('aktive', [1]);
 
-        $this->autorizimet->shouldReceive('aktivePerPacientin')
-            ->with(5)
+        $this->autorizimet->shouldReceive('aktivePerPacientin')->with(5)
             ->andReturn(new Collection([
                 $this->autorizim(1, 'aktiv', null)
             ]));
@@ -83,8 +82,7 @@ class AutorizimetServiceTest extends TestCase
     {
         $this->mjekuMeLicence('aktive', [1]);
 
-        $this->autorizimet->shouldReceive('aktivePerPacientin')
-            ->with(5)
+        $this->autorizimet->shouldReceive('aktivePerPacientin')->with(5)
             ->andReturn(new Collection([
                 $this->autorizim(3, 'aktiv', null)
             ]));
@@ -96,12 +94,33 @@ class AutorizimetServiceTest extends TestCase
     {
         $this->mjekuMeLicence('aktive', [1]);
 
-        $this->autorizimet->shouldReceive('aktivePerPacientin')
-            ->with(5)
+        $this->autorizimet->shouldReceive('aktivePerPacientin')->with(5)
             ->andReturn(new Collection([
                 $this->autorizim(1, 'aktiv', now()->subDay()->toDateString())
             ]));
 
         $this->assertFalse($this->sherbimi->kaQasje(2, 5));
+    }
+
+    public function test_ne_emergjence_mjeku_ka_qasje_pa_autorizim(): void
+    {
+        $this->mjekuMeLicence('aktive', [1]);
+        $this->autorizimet->shouldNotReceive('aktivePerPacientin');
+
+        $this->assertTrue($this->sherbimi->kaQasje(2, 5, true));
+    }
+
+    public function test_mjeku_pa_licence_aktive_nuk_ka_qasje_as_ne_emergjence(): void
+    {
+        $this->mjekuMeLicence('pezulluar', [1]);
+
+        $this->assertFalse($this->sherbimi->kaQasje(2, 5, true));
+    }
+
+    public function test_mjeku_qe_nuk_ekziston_nuk_ka_qasje(): void
+    {
+        $this->mjeket->shouldReceive('gjej')->with(99)->andReturn(null);
+
+        $this->assertFalse($this->sherbimi->kaQasje(99, 5));
     }
 }
