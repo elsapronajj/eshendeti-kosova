@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { ArrowLeft, ChevronDown, Siren, TriangleAlert } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Plus, Siren, TriangleAlert } from 'lucide-react';
+import { useAuth } from '../konteksti/auth';
 import { dataShqip, mosha } from '../ndihmes/datat';
+import { FormulariIVizites } from './FormularetEDosjes';
 
 const llojetEVizitave = { urgjence: 'Urgjencë', kontroll: 'Kontroll', shtrim: 'Shtrim' };
 const ashpersite = { e_lehte: 'i lehtë', mesatare: 'mesatar', e_rende: 'i rëndë' };
@@ -28,7 +30,7 @@ function Vizita(props) {
     emriIMjekut = mjeku.titulli + ' ' + mjeku.emri + ' ' + mjeku.mbiemri + ', ' + mjeku.specializimi;
   }
 
-  let emriIInstitucionit = '';
+  let emriIInstitucionit = 'Institucioni ' + vizita.institucion_id;
   if (institucioni) {
     emriIInstitucionit = institucioni.emri;
   }
@@ -104,9 +106,12 @@ function DetajetEVizites(props) {
 }
 
 export default function DosjaEPacientit(props) {
+  const auth = useAuth();
   const dosja = props.dosja;
   const pacienti = dosja.pacienti;
-  const vizitat = dosja.vizitat;
+
+  const [vizitat, setVizitat] = useState(dosja.vizitat);
+  const [shfaqVizitenERe, setShfaqVizitenERe] = useState(false);
 
   let vizitaEHapurNeFillim = null;
   if (vizitat.length > 0) {
@@ -132,6 +137,14 @@ export default function DosjaEPacientit(props) {
   let vizitaEFundit = 'Asnjë';
   if (vizitat.length > 0) {
     vizitaEFundit = dataShqip(vizitat[0].data);
+  }
+
+   function vizitaUShtua(vizita) {
+    vizita.diagnozat = [];
+    vizita.terapite = [];
+    setVizitat([vizita].concat(vizitat));
+    setEHapura(vizita.id);
+    setShfaqVizitenERe(false);
   }
 
   function ndryshoViziten(id) {
@@ -199,8 +212,32 @@ export default function DosjaEPacientit(props) {
         </div>
       </dl>
 
-      <section>
-        <h2>Historiku i vizitave</h2>
+            <section>
+        <div className="seksioni-koka">
+          <h2>Historiku i vizitave</h2>
+          {!shfaqVizitenERe ? (
+            <button
+              type="button"
+              className="butoni-vogel"
+              onClick={function () {
+                setShfaqVizitenERe(true);
+              }}
+            >
+              <Plus size={16} />
+              Shto vizitë
+            </button>
+          ) : null}
+        </div>
+        {shfaqVizitenERe ? (
+          <FormulariIVizites
+            dosjeId={dosja.id}
+            mjekId={auth.perdoruesi.mjek_id}
+            uRuajt={vizitaUShtua}
+            anulo={function () {
+              setShfaqVizitenERe(false);
+            }}
+          />
+        ) : null}
         {vizitat.length === 0 ? (
           <p className="karta">Pacienti nuk ka asnjë vizitë të regjistruar.</p>
         ) : (

@@ -1010,3 +1010,85 @@ select {
     padding: 32px 24px;
   }
 }
+
+.seksioni-koka {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.seksioni-koka h2 {
+  margin: 0;
+}
+
+.butoni-vogel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.forma-ne-dosje {
+  max-width: none;
+  margin-bottom: 20px;
+}
+
+.formulari textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--vija-fushe);
+  border-radius: 3px;
+  resize: vertical;
+}
+
+.formulari .fusha-e-gjere,
+.formulari .veprimet-rresht {
+  grid-column: 1 / -1;
+}
+
+.forma-e-vogel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--vija);
+}
+
+.forma-e-vogel input {
+  flex: 1 1 140px;
+  min-width: 0;
+  padding: 7px 10px;
+  font-size: 14px;
+}
+
+.forma-e-vogel label {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 140px;
+  font-size: 12px;
+  color: var(--hiri);
+}
+
+.forma-e-vogel .gabim {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.butoni-mbyll {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  background: transparent;
+  color: var(--theks);
+  border: 1px solid var(--vija-fushe);
+}
+
+.butoni-mbyll:hover {
+  background: var(--theks-zbehte);
+}

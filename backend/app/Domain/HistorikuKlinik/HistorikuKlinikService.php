@@ -96,7 +96,7 @@ class HistorikuKlinikService
 
         $this->dosjet->shenoPerditesimin($dosja);
 
-        return $vizita->toArray();
+        return $vizita->load(['mjeku', 'institucioni'])->toArray();
     }
 
     public function shtoDiagnoze(int $vizitaId, string $kodi, string $pershkrimi): array
