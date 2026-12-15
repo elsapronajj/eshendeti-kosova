@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../konteksti/auth';
 
 export default function Login() {
@@ -64,6 +64,9 @@ export default function Login() {
             {dergohet ? 'Duke u kyçur...' : 'Kyçu'}
           </button>
         </form>
+                <p className="lidhja-kyqjes">
+          Jeni pacient dhe nuk keni llogari? <Link to="/regjistrohu">Regjistrohuni</Link>
+        </p>
       </main>
     </div>
   );
