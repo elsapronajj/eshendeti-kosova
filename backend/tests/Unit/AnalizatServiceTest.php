@@ -56,4 +56,30 @@ class AnalizatServiceTest extends TestCase{
         $this->assertSame('normal', $analiza['statusi']);
         $this->njoftimi->shouldNotHaveReceived('rezultatiJashteKufijve');
     }
+
+    public function test_rezultati_jashte_kufijve_njofton_mjekun(): void{
+        $this->vizitaEkziston();
+        $this->autorizimet->shouldReceive('kaQasje')->with(2, 5)->andReturn(true);
+        $this->repositoryKrijonAnalizen();
+ 
+        $analiza = $this->sherbimi->regjistroRezultatin(1, 2, 'Hemoglobina', 98, 'g/L', 120, 160);
+ 
+        $this->assertSame('jashte_kufijve', $analiza['statusi']);
+        $this->njoftimi->shouldHaveReceived('rezultatiJashteKufijve')->once();
+    }
+ 
+    public function test_vezhguesi_i_shtuar_njoftohet_per_rezultatin_jashte_kufijve(): void
+    {
+        $this->vizitaEkziston();
+        $this->autorizimet->shouldReceive('kaQasje')->andReturn(true);
+        $this->repositoryKrijonAnalizen();
+ 
+        $vezhguesi = Mockery::spy(VezhguesIAnalizave::class);
+        $this->sherbimi->shtoVezhgues($vezhguesi);
+ 
+        $this->sherbimi->regjistroRezultatin(1, 2, 'Kaliumi', 6.2, 'mmol/L', 3.5, 5.1);
+ 
+        $vezhguesi->shouldHaveReceived('rezultatiJashteKufijve')->once();
+    }
+
 }
