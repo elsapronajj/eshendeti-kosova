@@ -123,4 +123,46 @@ class AutorizimetServiceTest extends TestCase
 
         $this->assertFalse($this->sherbimi->kaQasje(99, 5));
     }
+    public function test_jepAutorizim_e_krijon_autorizimin_aktiv(): void
+    {
+        $this->autorizimet->shouldReceive('krijo')->once()
+            ->with(Mockery::on(fn ($teDhenat) => $teDhenat['statusi'] === 'aktiv'))
+            ->andReturnUsing(fn ($teDhenat) => (new Autorizimi())->forceFill($teDhenat));
+
+        $autorizimi = $this->sherbimi->jepAutorizim(5, 1, 'i_perhershem', '2026-12-01');
+
+        $this->assertSame('aktiv', $autorizimi['statusi']);
+        $this->assertNull($autorizimi['data_e_skadimit']);
+    }
+
+    public function test_revokoAutorizim_e_ndryshon_statusin(): void
+    {
+        $autorizimi = $this->autorizim(1, 'aktiv', null);
+
+        $this->autorizimet->shouldReceive('gjej')->with(7)->andReturn($autorizimi);
+        $this->autorizimet->shouldReceive('ruaj')->once()->with($autorizimi);
+
+        $this->assertTrue($this->sherbimi->revokoAutorizim(7));
+        $this->assertSame('revokuar', $autorizimi->statusi);
+    }
+
+    public function test_revokoAutorizim_kthen_false_kur_autorizimi_nuk_ekziston(): void
+    {
+        $this->autorizimet->shouldReceive('gjej')->with(99)->andReturn(null);
+        $this->autorizimet->shouldNotReceive('ruaj');
+
+        $this->assertFalse($this->sherbimi->revokoAutorizim(99));
+    }
+
+    public function test_regjistroQasjen_e_ruan_qasjen_emergjente(): void
+    {
+        $this->qasjet->shouldReceive('krijo')->once()->with(Mockery::on(function ($teDhenat) {
+            return $teDhenat['mjek_id'] === 2
+                && $teDhenat['dosje_id'] === 3
+                && $teDhenat['arsyeja'] === 'Aksident'
+                && $teDhenat['eshte_emergjente'] === true;
+        }));
+
+        $this->sherbimi->regjistroQasjen(2, 3, 'Aksident', true);
+    }
 }
