@@ -144,3 +144,85 @@ export function FormulariIDiagnozes(props) {
     </form>
   );
 }
+
+export function FormulariITerapise(props) {
+  const [medikamenti, setMedikamenti] = useState('');
+  const [dozimi, setDozimi] = useState('');
+  const [dataEFillimit, setDataEFillimit] = useState('');
+  const [dataEPerfundimit, setDataEPerfundimit] = useState('');
+  const [gabimi, setGabimi] = useState('');
+
+  async function ruaj(e) {
+    e.preventDefault();
+    setGabimi('');
+
+    let perfundimi = null;
+    if (dataEPerfundimit !== '') {
+      perfundimi = dataEPerfundimit;
+    }
+
+    try {
+      const terapia = await post('/vizitat/' + props.vizitaId + '/terapite', {
+        medikamenti: medikamenti,
+        dozimi: dozimi,
+        data_e_fillimit: dataEFillimit,
+        data_e_perfundimit: perfundimi,
+      });
+      props.uRuajt(terapia);
+      setMedikamenti('');
+      setDozimi('');
+      setDataEFillimit('');
+      setDataEPerfundimit('');
+    } catch (gabim) {
+      setGabimi(mesazhiIGabimit(gabim));
+    }
+  }
+
+  return (
+    <form className="forma-e-vogel" onSubmit={ruaj}>
+      <input
+        placeholder="Medikamenti"
+        aria-label="Medikamenti"
+        value={medikamenti}
+        onChange={function (e) {
+          setMedikamenti(e.target.value);
+        }}
+        required
+      />
+      <input
+        placeholder="Dozimi, p.sh. 5 mg në ditë"
+        aria-label="Dozimi"
+        value={dozimi}
+        onChange={function (e) {
+          setDozimi(e.target.value);
+        }}
+        required
+      />
+      <label>
+        Nga
+        <input
+          type="date"
+          value={dataEFillimit}
+          onChange={function (e) {
+            setDataEFillimit(e.target.value);
+          }}
+          required
+        />
+      </label>
+      <label>
+        Deri (opsionale)
+        <input
+          type="date"
+          value={dataEPerfundimit}
+          onChange={function (e) {
+            setDataEPerfundimit(e.target.value);
+          }}
+        />
+      </label>
+      <button type="submit" className="butoni-vogel">
+        Shto terapi
+      </button>
+      {gabimi !== '' ? <p className="gabim">{gabimi}</p> : null}
+    </form>
+  );
+}

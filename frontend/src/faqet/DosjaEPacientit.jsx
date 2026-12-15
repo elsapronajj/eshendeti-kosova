@@ -3,7 +3,7 @@ import { ArrowLeft, ChevronDown, Plus, Siren, TriangleAlert } from 'lucide-react
 import { useAuth } from '../konteksti/auth';
 import { dataShqip, mosha } from '../ndihmes/datat';
 import { patch } from '../api/ApiKlienti';
-import { FormulariIDiagnozes, FormulariIVizites } from './FormularetEDosjes';
+import { FormulariIDiagnozes, FormulariITerapise, FormulariIVizites } from './FormularetEDosjes';
 
 const llojetEVizitave = { urgjence: 'Urgjencë', kontroll: 'Kontroll', shtrim: 'Shtrim' };
 const ashpersite = { e_lehte: 'i lehtë', mesatare: 'mesatar', e_rende: 'i rëndë' };
@@ -60,6 +60,12 @@ function DetajetEVizites(props) {
   function diagnozaUShtua(diagnoza) {
     const vizitaERe = Object.assign({}, vizita);
     vizitaERe.diagnozat = vizita.diagnozat.concat([diagnoza]);
+    props.perditeso(vizitaERe);
+  }
+
+  function terapiaUShtua(terapia) {
+    const vizitaERe = Object.assign({}, vizita);
+    vizitaERe.terapite = vizita.terapite.concat([terapia]);
     props.perditeso(vizitaERe);
   }
 
@@ -130,6 +136,7 @@ function DetajetEVizites(props) {
               );
             })}
           </ul>
+          <FormulariITerapise vizitaId={vizita.id} uRuajt={terapiaUShtua} />
         </div>
       </div>
     </div>
