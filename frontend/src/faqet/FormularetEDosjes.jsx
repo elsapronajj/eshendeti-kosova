@@ -94,3 +94,53 @@ export function FormulariIVizites(props) {
     </form>
   );
 }
+
+export function FormulariIDiagnozes(props) {
+  const [kodi, setKodi] = useState('');
+  const [pershkrimi, setPershkrimi] = useState('');
+  const [gabimi, setGabimi] = useState('');
+
+  async function ruaj(e) {
+    e.preventDefault();
+    setGabimi('');
+
+    try {
+      const diagnoza = await post('/vizitat/' + props.vizitaId + '/diagnozat', {
+        kodi: kodi,
+        pershkrimi: pershkrimi,
+      });
+      props.uRuajt(diagnoza);
+      setKodi('');
+      setPershkrimi('');
+    } catch (gabim) {
+      setGabimi(mesazhiIGabimit(gabim));
+    }
+  }
+
+  return (
+    <form className="forma-e-vogel" onSubmit={ruaj}>
+      <input
+        placeholder="Kodi, p.sh. I10"
+        aria-label="Kodi i diagnozës"
+        value={kodi}
+        onChange={function (e) {
+          setKodi(e.target.value);
+        }}
+        required
+      />
+      <input
+        placeholder="Përshkrimi"
+        aria-label="Përshkrimi i diagnozës"
+        value={pershkrimi}
+        onChange={function (e) {
+          setPershkrimi(e.target.value);
+        }}
+        required
+      />
+      <button type="submit" className="butoni-vogel">
+        Shto diagnozë
+      </button>
+      {gabimi !== '' ? <p className="gabim">{gabimi}</p> : null}
+    </form>
+  );
+}

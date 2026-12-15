@@ -54,3 +54,4 @@ api.interceptors.response.use(
 export const get = (url, parametrat) => api.get(url, { params: parametrat}).then((p) => p.data);
 export const post = (url, teDhenat) => api.post(url, teDhenat).then((p) => p.data);
 export const del = (url) => api.delete(url).then((p) => p.data);
+export const patch = (url, teDhenat) => api.patch(url, teDhenat).then((p) => p.data);

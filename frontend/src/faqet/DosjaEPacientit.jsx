@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { ArrowLeft, ChevronDown, Plus, Siren, TriangleAlert } from 'lucide-react';
 import { useAuth } from '../konteksti/auth';
 import { dataShqip, mosha } from '../ndihmes/datat';
-import { FormulariIVizites } from './FormularetEDosjes';
+import { patch } from '../api/ApiKlienti';
+import { FormulariIDiagnozes, FormulariIVizites } from './FormularetEDosjes';
 
 const llojetEVizitave = { urgjence: 'Urgjencë', kontroll: 'Kontroll', shtrim: 'Shtrim' };
 const ashpersite = { e_lehte: 'i lehtë', mesatare: 'mesatar', e_rende: 'i rëndë' };
@@ -48,13 +49,31 @@ function Vizita(props) {
         <ChevronDown className="shigjeta" size={18} />
       </button>
 
-      {props.eHapur ? <DetajetEVizites vizita={vizita} /> : null}
+      {props.eHapur ? <DetajetEVizites vizita={vizita} perditeso={props.perditeso} /> : null}
     </li>
   );
 }
 
 function DetajetEVizites(props) {
   const vizita = props.vizita;
+
+  function diagnozaUShtua(diagnoza) {
+    const vizitaERe = Object.assign({}, vizita);
+    vizitaERe.diagnozat = vizita.diagnozat.concat([diagnoza]);
+    props.perditeso(vizitaERe);
+  }
+
+  async function mbyllDiagnozen(diagnozaId) {
+    const eMbyllura = await patch('/diagnozat/' + diagnozaId + '/mbyll');
+    const vizitaERe = Object.assign({}, vizita);
+    vizitaERe.diagnozat = vizita.diagnozat.map(function (diagnoza) {
+      if (diagnoza.id === diagnozaId) {
+        return eMbyllura;
+      }
+      return diagnoza;
+    });
+    props.perditeso(vizitaERe);
+  }
 
   return (
     <div className="vizita-detajet">
@@ -75,10 +94,22 @@ function DetajetEVizites(props) {
                 <li key={diagnoza.id}>
                   <span className="kodi">{diagnoza.kodi}</span> {diagnoza.pershkrimi}{' '}
                   <span className={klasa}>{teksti}</span>
+                  {diagnoza.statusi === 'aktive' ? (
+                    <button
+                      type="button"
+                      className="butoni-mbyll"
+                      onClick={function () {
+                        mbyllDiagnozen(diagnoza.id);
+                      }}
+                    >
+                      Mbyll
+                    </button>
+                  ) : null}
                 </li>
               );
             })}
           </ul>
+          <FormulariIDiagnozes vizitaId={vizita.id} uRuajt={diagnozaUShtua} />
         </div>
         <div>
           <h3>Terapia</h3>
@@ -139,12 +170,23 @@ export default function DosjaEPacientit(props) {
     vizitaEFundit = dataShqip(vizitat[0].data);
   }
 
-   function vizitaUShtua(vizita) {
+  function vizitaUShtua(vizita) {
     vizita.diagnozat = [];
     vizita.terapite = [];
     setVizitat([vizita].concat(vizitat));
     setEHapura(vizita.id);
     setShfaqVizitenERe(false);
+  }
+
+  function perditesoViziten(vizitaERe) {
+    setVizitat(
+      vizitat.map(function (vizita) {
+        if (vizita.id === vizitaERe.id) {
+          return vizitaERe;
+        }
+        return vizita;
+      }),
+    );
   }
 
   function ndryshoViziten(id) {
@@ -212,7 +254,7 @@ export default function DosjaEPacientit(props) {
         </div>
       </dl>
 
-            <section>
+      <section>
         <div className="seksioni-koka">
           <h2>Historiku i vizitave</h2>
           {!shfaqVizitenERe ? (
@@ -248,6 +290,7 @@ export default function DosjaEPacientit(props) {
                   key={vizita.id}
                   vizita={vizita}
                   eHapur={eHapura === vizita.id}
+                  perditeso={perditesoViziten}
                   ndrysho={function () {
                     ndryshoViziten(vizita.id);
                   }}
