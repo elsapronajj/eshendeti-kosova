@@ -12,7 +12,7 @@ class AutorizimetService
         private AutorizimiRepository $autorizimet,
         private QasjaRepository $qasjet,
         private MjekuRepository $mjeket,
-    ){
+    ) {
     }
 
     public function kaQasje(int $mjekId, int $pacientId, bool $emergjence = false): bool
@@ -41,8 +41,13 @@ class AutorizimetService
         ]);
     }
 
-    public function jepAutorizim(int $pacientId, int $institucionId, string $lloji, string $dataEFillimit, ?string $dataESkadimit = null): array
-    {
+    public function jepAutorizim(
+        int $pacientId,
+        int $institucionId,
+        string $lloji,
+        string $dataEFillimit,
+        ?string $dataESkadimit = null
+    ): array {
         $autorizimi = $this->autorizimet->krijo([
             'pacient_id' => $pacientId,
             'institucion_id' => $institucionId,
@@ -77,5 +82,10 @@ class AutorizimetService
     public function regjistriIQasjeve(int $dosjeId): array
     {
         return $this->qasjet->perDosjen($dosjeId)->toArray();
+    }
+
+    public function qasjetEPacientit(int $pacientId): array
+    {
+        return $this->qasjet->perPacientin($pacientId)->toArray();
     }
 }
