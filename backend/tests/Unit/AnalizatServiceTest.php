@@ -68,8 +68,7 @@ class AnalizatServiceTest extends TestCase{
         $this->njoftimi->shouldHaveReceived('rezultatiJashteKufijve')->once();
     }
  
-    public function test_vezhguesi_i_shtuar_njoftohet_per_rezultatin_jashte_kufijve(): void
-    {
+    public function test_vezhguesi_i_shtuar_njoftohet_per_rezultatin_jashte_kufijve(): void{
         $this->vizitaEkziston();
         $this->autorizimet->shouldReceive('kaQasje')->andReturn(true);
         $this->repositoryKrijonAnalizen();
@@ -82,4 +81,23 @@ class AnalizatServiceTest extends TestCase{
         $vezhguesi->shouldHaveReceived('rezultatiJashteKufijve')->once();
     }
 
+    public function test_vizita_qe_nuk_ekziston_jep_gabim(): void{
+        $this->historiku->shouldReceive('merrViziten')->with(99)->andReturn(null);
+ 
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Vizita nuk u gjet.');
+ 
+        $this->sherbimi->regjistroRezultatin(99, 2, 'Glukoza', 5.4, 'mmol/L', 3.9, 6.1);
+    }
+ 
+    public function test_mjeku_pa_qasje_nuk_mund_ta_regjistroje_rezultatin(): void{
+        $this->vizitaEkziston();
+        $this->autorizimet->shouldReceive('kaQasje')->with(2, 5)->andReturn(false);
+        $this->analizat->shouldNotReceive('krijo');
+ 
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Mjeku nuk ka qasje në dosjen e këtij pacienti.');
+ 
+        $this->sherbimi->regjistroRezultatin(1, 2, 'Glukoza', 5.4, 'mmol/L', 3.9, 6.1);
+    }
 }
