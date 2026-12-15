@@ -10,13 +10,23 @@ class AutorizimiRepository
     {
         return Autorizimi::find($id);
     }
+
     public function aktivePerPacientin(int $pacientId): Collection
     {
         return Autorizimi::where('pacient_id', $pacientId)
             ->where('statusi', 'aktiv')
             ->get();
     }
-     public function krijo(array $teDhenat): Autorizimi
+
+    public function perPacientin(int $pacientId): Collection
+    {
+        return Autorizimi::where('pacient_id', $pacientId)
+            ->with('institucioni')
+            ->orderByDesc('data_e_fillimit')
+            ->get();
+    }
+
+    public function krijo(array $teDhenat): Autorizimi
     {
         return Autorizimi::create($teDhenat);
     }
