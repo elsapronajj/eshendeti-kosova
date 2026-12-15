@@ -9,6 +9,7 @@ import AnalizatJashteKufijve from './faqet/AnalizatJashteKufijve';
 import Autorizimet from './faqet/Autorizimet';
 import RegjistriIQasjeve from './faqet/RegjistriIQasjeve';
 import Login from './faqet/Login';
+import Regjistrimi from './faqet/Regjistrimi';
 import NukUGjet from './faqet/NukUGjet';
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Login />} />
+          <Route path="/regjistrohu" element={<Regjistrimi />} />
           <Route element={<RrugaEMbrojtur />}>
             <Route element={<Layout />}>
               <Route path="/" element={<Ballina />} />
