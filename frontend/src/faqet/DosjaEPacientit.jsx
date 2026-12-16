@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowLeft, ChevronDown, Plus, Siren, TriangleAlert } from 'lucide-react';
 import { useAuth } from '../konteksti/auth';
 import { dataShqip, mosha } from '../ndihmes/datat';
@@ -136,9 +137,12 @@ function DetajetEVizites(props) {
               );
             })}
           </ul>
-          <FormulariITerapise vizitaId={vizita.id} uRuajt={terapiaUShtua} />
+             <FormulariITerapise vizitaId={vizita.id} uRuajt={terapiaUShtua} />
         </div>
       </div>
+      <Link to={'/analizat?vizita=' + vizita.id} className="butoni-lidhje">
+        Analizat e vizitës
+      </Link>
     </div>
   );
 }

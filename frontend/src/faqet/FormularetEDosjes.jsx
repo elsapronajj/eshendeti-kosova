@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { post } from '../api/ApiKlienti';
+import { institucionet } from '../ndihmes/institucionet';
 
 function mesazhiIGabimit(gabim) {
   if (gabim.response && gabim.response.data.mesazhi) {
@@ -38,17 +39,24 @@ export function FormulariIVizites(props) {
 
   return (
     <form className="karta formulari forma-ne-dosje" onSubmit={ruaj}>
-      <label>
-        ID e institucionit
-        <input
-          type="number"
-          min="1"
+            <label>
+        Institucioni
+        <select
           value={institucionId}
           onChange={function (e) {
             setInstitucionId(e.target.value);
           }}
           required
-        />
+        >
+          <option value="">Zgjidhni institucionin</option>
+          {institucionet.map(function (institucioni) {
+            return (
+              <option key={institucioni.id} value={institucioni.id}>
+                {institucioni.emri}
+              </option>
+            );
+          })}
+        </select>
       </label>
       <label>
         Lloji
