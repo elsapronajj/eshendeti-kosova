@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ShieldAlert, Siren } from 'lucide-react';
-import { get } from '../api/ApiKlienti';
+import { get, post } from '../api/ApiKlienti';
 import { useAuth } from '../konteksti/auth';
 import { mosha } from '../ndihmes/datat';
 import DosjaEPacientit from './DosjaEPacientit';
@@ -16,6 +16,7 @@ export default function Pacientet() {
   const [arsyeja, setArsyeja] = useState('');
   const [dosja, setDosja] = useState(null);
   const [eBllokuar, setEBllokuar] = useState(false);
+  const [paDosje, setPaDosje] = useState(false);
   const [gabimi, setGabimi] = useState('');
 
   function ndryshoNumrin(e) {
@@ -29,6 +30,7 @@ export default function Pacientet() {
     setPacienti(null);
     setDosja(null);
     setEBllokuar(false);
+    setPaDosje(false);
 
     try {
       const pergjigjja = await get('/pacientet/' + numri);
@@ -62,10 +64,29 @@ export default function Pacientet() {
     } catch (gabim) {
       if (gabim.response && gabim.response.status === 403) {
         setEBllokuar(true);
+     } else if (gabim.response && gabim.response.data.mesazhi === 'Pacienti nuk ka dosje.') {
+        setPaDosje(true);
       } else if (gabim.response && gabim.response.data.mesazhi) {
         setGabimi(gabim.response.data.mesazhi);
       } else {
         setGabimi('Dosja nuk u hap.');
+      }
+    }
+  }
+
+
+    async function krijoDosjen() {
+    setGabimi('');
+
+    try {
+      await post('/pacientet/' + numri + '/dosja');
+      setPaDosje(false);
+      hapDosjen(false);
+    } catch (gabim) {
+      if (gabim.response && gabim.response.data.mesazhi) {
+        setGabimi(gabim.response.data.mesazhi);
+      } else {
+        setGabimi('Dosja nuk u krijua.');
       }
     }
   }
@@ -109,7 +130,7 @@ export default function Pacientet() {
 
       {gabimi !== '' ? <p className="gabim">{gabimi}</p> : null}
 
-      {pacienti !== null && !eBllokuar ? (
+      {pacienti !== null && !eBllokuar && !paDosje ? (
         <section className="karta pacienti-gjetur">
           <div>
             <h2>
@@ -138,7 +159,19 @@ export default function Pacientet() {
           </form>
         </section>
       ) : null}
-
+       {paDosje ? (
+        <section className="karta">
+          <h2>Pacienti nuk ka dosje</h2>
+          <p>
+            {pacienti.emri} {pacienti.mbiemri} ende nuk ka dosje shëndetësore. Krijojeni dosjen që të mund t'i shtoni
+            vizita dhe alergji.
+          </p>
+          <button type="button" onClick={krijoDosjen}>
+            Krijo dosjen
+          </button>
+        </section>
+      ) : null}
+      
       {eBllokuar ? (
         <section className="karta bllokuar">
           <ShieldAlert size={28} />

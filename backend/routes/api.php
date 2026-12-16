@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth:api', 'roli:mjek'])->group(function () {
 Route::get('/pacientet/{numriPersonal}', [HistorikuKlinikController::class, 'kerkoPacientin'])->where('numriPersonal', '[0-9]{10}');
 Route::get('/pacientet/{numriPersonal}/dosja', [HistorikuKlinikController::class, 'hapDosjen'])->where('numriPersonal', '[0-9]{10}');
+Route::post('/pacientet/{numriPersonal}/dosja', [HistorikuKlinikController::class, 'krijoDosjen'])->where('numriPersonal', '[0-9]{10}');
 Route::post('/dosjet/{dosjeId}/vizitat', [HistorikuKlinikController::class, 'shtoViziten']);
 Route::post('/vizitat/{vizitaId}/diagnozat', [HistorikuKlinikController::class, 'shtoDiagnozen']);
 Route::patch('/diagnozat/{diagnozaId}/mbyll', [HistorikuKlinikController::class, 'mbyllDiagnozen']);

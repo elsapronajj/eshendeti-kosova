@@ -24,6 +24,11 @@ class HistorikuKlinikController extends Controller
         return response()->json($pacienti);
     }
 
+    public function krijoDosjen(string $numriPersonal): JsonResponse
+    {
+        return response()->json($this->sherbimi->krijoDosjen($numriPersonal), 201);
+    }
+
     public function hapDosjen(Request $request, string $numriPersonal): JsonResponse
     {
         $teDhenat = $request->validate([
