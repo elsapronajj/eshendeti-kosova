@@ -1,4 +1,5 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
+import {useSearchParams} from 'react-router-dom';
 import {get, post} from '../api/ApiKlienti';
 import {useAuth} from '../konteksti/auth';
 
@@ -12,7 +13,9 @@ const fushatBosh={
 
 export default function Analizat(){
     const {perdoruesi} = useAuth();
-    const [vizitaId, setVizitaId] = useState('');
+    const [parametrat] = useSearchParams();
+    const vizitaNgaDosja = parametrat.get('vizita');
+    const [vizitaId, setVizitaId] = useState(vizitaNgaDosja ?? '');
     const [fushat, setFushat] = useState(fushatBosh);
     const [analizat, setAnalizat] = useState([]);
     const [mesazhi, setMesazhi] = useState('');
@@ -21,6 +24,13 @@ export default function Analizat(){
     function ndrysho(e) {
         setFushat({...fushat, [e.target.name]: e.target.value});
     }
+        useEffect(() => {
+        if (vizitaNgaDosja) {
+            get(`/vizitat/${vizitaNgaDosja}/analizat`)
+                .then(setAnalizat)
+                .catch(() => setGabimi('Analizat nuk u ngarkuan.'));
+        }
+    }, [vizitaNgaDosja]);
 
     async function ngarkoAnalizat(id) {
         setAnalizat(await get(`/vizitat/${id}/analizat`));
