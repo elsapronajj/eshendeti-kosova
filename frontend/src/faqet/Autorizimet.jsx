@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { del, get, post } from '../api/ApiKlienti';
 import { useAuth } from '../konteksti/auth';
 import { dataShqip } from '../ndihmes/datat';
+import { institucionet } from '../ndihmes/institucionet';
 
 function statusiIAutorizimit(a) {
     if (a.statusi === 'revokuar') return 'Revokuar';
@@ -94,16 +95,21 @@ export default function Autorizimet() {
 
                 <form className="formulari" onSubmit={jep}>
                     <label>
-                        ID e institucionit
-                        <input
-                            name="institucion_id"
-                            type="number"
-                            min="1"
-                            value={fushat.institucion_id}
-                            onChange={ndrysho}
-                            required
-                        />
-                    </label>
+    Institucioni
+    <select
+        name="institucion_id"
+        value={fushat.institucion_id}
+        onChange={ndrysho}
+        required
+    >
+        <option value="">Zgjidhni institucionin</option>
+        {institucionet.map((institucioni) => (
+            <option key={institucioni.id} value={institucioni.id}>
+                {institucioni.emri}
+            </option>
+        ))}
+    </select>
+</label>
 
                     <label>
                         Lloji
