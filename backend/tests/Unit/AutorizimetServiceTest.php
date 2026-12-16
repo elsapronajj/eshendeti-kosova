@@ -165,4 +165,49 @@ class AutorizimetServiceTest extends TestCase
 
         $this->sherbimi->regjistroQasjen(2, 3, 'Aksident', true);
     }
+    public function test_regjistriIQasjeve_kthen_qasjet_per_dosjen(): void
+{
+    $qasjet = new Collection([
+        (new \App\Infrastructure\Autorizimet\Qasja())->forceFill([
+            'id' => 1,
+            'dosje_id' => 3,
+            'mjek_id' => 2,
+            'arsyeja' => 'Kontroll rutinor',
+            'eshte_emergjente' => false,
+        ]),
+    ]);
+
+    $this->qasjet->shouldReceive('perDosjen')
+        ->once()
+        ->with(3)
+        ->andReturn($qasjet);
+
+    $rezultati = $this->sherbimi->regjistriIQasjeve(3);
+
+    $this->assertCount(1, $rezultati);
+    $this->assertSame('Kontroll rutinor', $rezultati[0]['arsyeja']);
+}
+
+public function test_qasjetEPacientit_kthen_qasjet_per_pacientin(): void
+{
+    $qasjet = new Collection([
+        (new \App\Infrastructure\Autorizimet\Qasja())->forceFill([
+            'id' => 2,
+            'dosje_id' => 4,
+            'mjek_id' => 2,
+            'arsyeja' => 'Kontroll',
+            'eshte_emergjente' => false,
+        ]),
+    ]);
+
+    $this->qasjet->shouldReceive('perPacientin')
+        ->once()
+        ->with(5)
+        ->andReturn($qasjet);
+
+    $rezultati = $this->sherbimi->qasjetEPacientit(5);
+
+    $this->assertCount(1, $rezultati);
+    $this->assertSame('Kontroll', $rezultati[0]['arsyeja']);
+}
 }
