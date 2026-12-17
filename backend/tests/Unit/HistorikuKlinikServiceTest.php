@@ -119,4 +119,64 @@ class HistorikuKlinikServiceTest extends TestCase
 
         $this->sherbimi->krijoDosjen('1234567890');
     }
+
+    
+    public function test_shtoVizite_refuzon_llojin_e_gabuar(): void
+    {
+        $this->dosjet->shouldReceive('gjej')->with(3)->andReturn(new Dosja());
+        $this->vizitat->shouldNotReceive('krijo');
+
+        $this->expectException(InvalidArgumentException::class);
+
+        $this->sherbimi->shtoVizite(3, 2, 1, 'operacion', 'Dhimbje', 'Pershkrim');
+    }
+
+    public function test_shtoDiagnoze_e_krijon_diagnozen_si_aktive(): void
+    {
+        $vizita = new Vizita();
+        $this->vizitat->shouldReceive('gjej')->with(4)->andReturn($vizita);
+        $this->vizitat->shouldReceive('shtoDiagnoze')->once()
+            ->with($vizita, Mockery::on(fn ($teDhenat) => $teDhenat['statusi'] === 'aktive' && $teDhenat['kodi'] === 'I10'))
+            ->andReturnUsing(fn ($vizita, $teDhenat) => (new Diagnoza())->forceFill($teDhenat));
+
+        $diagnoza = $this->sherbimi->shtoDiagnoze(4, 'I10', 'Hipertension');
+
+        $this->assertSame('aktive', $diagnoza['statusi']);
+    }
+
+    public function test_mbyllDiagnozen_refuzon_diagnozen_e_mbyllur(): void
+    {
+        $diagnoza = (new Diagnoza())->forceFill(['id' => 6, 'statusi' => 'jo_aktive']);
+        $this->vizitat->shouldReceive('gjejDiagnozen')->with(6)->andReturn($diagnoza);
+        $this->vizitat->shouldNotReceive('ndryshoStatusinEDiagnozes');
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Diagnoza është mbyllur më parë.');
+
+        $this->sherbimi->mbyllDiagnozen(6);
+    }
+
+    public function test_shtoTerapi_refuzon_daten_e_perfundimit_para_fillimit(): void
+    {
+        $this->vizitat->shouldReceive('gjej')->with(4)->andReturn(new Vizita());
+        $this->vizitat->shouldNotReceive('shtoTerapi');
+
+        $this->expectException(InvalidArgumentException::class);
+
+        $this->sherbimi->shtoTerapi(4, 'Amlodipine', '5 mg', '2026-12-10', '2026-12-01');
+    }
+
+    public function test_shtoAlergji_e_ruan_dhe_e_perditeson_dosjen(): void
+    {
+        $dosja = (new Dosja())->forceFill(['id' => 3]);
+        $this->dosjet->shouldReceive('gjej')->with(3)->andReturn($dosja);
+        $this->dosjet->shouldReceive('shtoAlergji')->once()
+            ->with($dosja, ['substanca' => 'Ibuprofen', 'ashpersia' => 'e_rende'])
+            ->andReturn((new Alergjia())->forceFill(['substanca' => 'Ibuprofen', 'ashpersia' => 'e_rende']));
+        $this->dosjet->shouldReceive('shenoPerditesimin')->once()->with($dosja);
+
+        $alergjia = $this->sherbimi->shtoAlergji(3, 'Ibuprofen', 'e_rende');
+
+        $this->assertSame('Ibuprofen', $alergjia['substanca']);
+    }
 }
