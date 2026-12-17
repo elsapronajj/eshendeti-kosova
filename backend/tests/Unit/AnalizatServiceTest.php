@@ -9,6 +9,7 @@ use App\Domain\Autorizimet\AutorizimetService;
 use App\Domain\HistorikuKlinik\HistorikuKlinikService;
 use App\Infrastructure\Analizat\Analiza;
 use App\Infrastructure\Analizat\AnalizaRepository;
+use Illuminate\Auth\Access\AuthorizationException;
 use InvalidArgumentException;
 use Mockery;
 use Tests\TestCase;
@@ -95,7 +96,7 @@ class AnalizatServiceTest extends TestCase{
         $this->autorizimet->shouldReceive('kaQasje')->with(2, 5)->andReturn(false);
         $this->analizat->shouldNotReceive('krijo');
  
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(AuthorizationException::class);
         $this->expectExceptionMessage('Mjeku nuk ka qasje në dosjen e këtij pacienti.');
  
         $this->sherbimi->regjistroRezultatin(1, 2, 'Glukoza', 5.4, 'mmol/L', 3.9, 6.1);

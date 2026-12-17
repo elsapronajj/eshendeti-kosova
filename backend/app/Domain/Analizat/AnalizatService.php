@@ -5,6 +5,7 @@ namespace App\Domain\Analizat;
 use App\Domain\Autorizimet\AutorizimetService;
 use App\Domain\HistorikuKlinik\HistorikuKlinikService;
 use App\Infrastructure\Analizat\AnalizaRepository;
+use Illuminate\Auth\Access\AuthorizationException;
 use InvalidArgumentException;
 
 class AnalizatService
@@ -35,7 +36,7 @@ class AnalizatService
         }
 
         if (! $this->autorizimet->kaQasje($mjekId, $vizita['pacient_id'])){
-            throw new InvalidArgumentException('Mjeku nuk ka qasje në dosjen e këtij pacienti.');
+            throw new AuthorizationException('Mjeku nuk ka qasje në dosjen e këtij pacienti.');
         }
 
         $jashteKufijve = $rezultati < $kufiriIPoshtem || $rezultati > $kufiriISiperm;
