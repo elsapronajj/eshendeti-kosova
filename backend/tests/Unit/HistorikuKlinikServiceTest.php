@@ -94,4 +94,29 @@ class HistorikuKlinikServiceTest extends TestCase
 
         $this->sherbimi->hapDosjen(2, '1234567890', '   ');
     }
+
+    
+    public function test_krijoDosjen_e_krijon_dosjen_per_pacientin_pa_dosje(): void
+    {
+        $pacienti = (new Pacienti())->forceFill(['id' => 7, 'numri_personal' => '1111222233']);
+        $this->pacientet->shouldReceive('gjejMeNumrinPersonal')->with('1111222233')->andReturn($pacienti);
+        $this->dosjet->shouldReceive('perPacientin')->with(7)->andReturn(null);
+        $this->dosjet->shouldReceive('krijo')->once()->with(7)
+            ->andReturn((new Dosja())->forceFill(['id' => 9, 'pacient_id' => 7]));
+
+        $dosja = $this->sherbimi->krijoDosjen('1111222233');
+
+        $this->assertSame(7, $dosja['pacient_id']);
+    }
+
+    public function test_krijoDosjen_refuzon_dosjen_e_dyte(): void
+    {
+        $this->pacientiMeDosje();
+        $this->dosjet->shouldNotReceive('krijo');
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Pacienti e ka tashmë një dosje.');
+
+        $this->sherbimi->krijoDosjen('1234567890');
+    }
 }
