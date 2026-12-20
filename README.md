@@ -58,7 +58,7 @@ Sistemi përdor **stilin shtresor strikt** me katër shtresa; secila shtresë th
 | Observer | `VezhguesIAnalizave`, `NjoftimiIMjekut` | Mjeku njoftohet kur rezultati del jashtë kufijve, pa e lidhur shërbimin me kanalin e njoftimit |
 | Strategy | `StrategjiaEQasjes`, `QasjaNormale`, `QasjaEmergjente` | Rregulli i qasjes ndërrohet pa ndryshuar `AutorizimetService` |
 
-![Shtresat e arkitekturës](diagramet/ShtresatArkitekturore.png)
+![Shtresat e arkitekturës](diagramet/ShtresatArkitekturore.drawio.png)
 
 ## Teknologjitë
 
@@ -115,6 +115,7 @@ php artisan test
 | Dokumenti | Skedari |
 |---|---|
 | Modeli konceptual | `diagramet/ModeliKonceptual-eShendeti.drawio.png` |
+| Modeli i transformuar (diagrami i klasave) | `diagramet/modeli konceptual i transformuar.png` |
 | Dokumenti i arkitekturës (SAD) | `diagramet/Dokumenti i arkitekturës së softuerit (SAD).docx` |
 | Dokumenti i dizajnit të detajuar (DDD) | `diagramet/Dokumenti i dizajnit të detajuar (DDD).docx` |
 
